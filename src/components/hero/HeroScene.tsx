@@ -354,11 +354,8 @@ function Composition({ quality, reduced }: { quality: Props["quality"]; reduced:
         <Plinth position={[1.15, 0, 0.6]} height={1.15} color="#f1e8dc" />
         <MirrorBall position={[0.35, 0.85 + 0.42, 0.75]} reduced={reduced} />
         <MirrorBall position={[-1.2, 0.22, 1.25]} radius={0.22} reduced={reduced} />
-        <mesh rotation-x={-Math.PI / 2} position={[0.2, 0.004, 0.4]} receiveShadow>
-          <circleGeometry args={[2.9, 64]} />
-          <meshStandardMaterial color="#e8dccb" roughness={0.9} />
-        </mesh>
-        <ContactShadows position={[0.2, 0.01, 0.4]} opacity={0.38} scale={9} blur={2.6} far={3} color="#3b2a20" resolution={quality === "high" ? 512 : 256} />
+        {/* Shadow is baked once: re-rendering it every frame flickered on mobile GPUs */}
+        <ContactShadows frames={1} position={[0.2, 0.002, 0.4]} opacity={0.32} scale={8} blur={2.8} far={2.5} color="#3b2a20" resolution={512} />
       </group>
       <Sparkles count={quality === "high" ? 60 : 24} scale={[12, 6, 4]} size={2.2} speed={reduced ? 0 : 0.25} color="#c4a57c" opacity={0.7} />
     </group>
