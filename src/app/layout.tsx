@@ -29,7 +29,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — Luxury Event Styling, Sydney`,
     description: site.tagline,
-    images: [{ url: "/images/work/noir-disco-backdrop.webp", width: 1384, height: 870, alt: "Noir disco backdrop styled by Events by Dunia" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Events by Dunia — event styling, Sydney" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Luxury Event Styling, Sydney`,
+    description: site.tagline,
+    images: ["/og-image.jpg"],
   },
   icons: { icon: "/favicon.ico" },
 };

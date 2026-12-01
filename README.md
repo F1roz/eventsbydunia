@@ -56,7 +56,7 @@ It is a fully static site, so it can go anywhere:
 - **Netlify:** build command `npm run build`, publish directory `out`.
 - **Any hosting / cPanel:** run `npm run build` and upload the contents of `/out`.
 
-Then set your real domain in `src/config/site.ts` → `url` (used for SEO and social previews).
+If you add a custom domain later, update `src/config/site.ts` → `url` so link previews use it. The preview image shown when the link is shared is `/public/og-image.jpg` (1200×630).
 
 ## 5. Brand system (from the logo)
 

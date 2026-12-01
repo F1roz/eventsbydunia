@@ -11,8 +11,8 @@ export const site = {
   shortName: "ED",
   tagline: "Dreamy celebrations, beautifully styled.",
   location: "Sydney, Australia",
-  /** Public URL once deployed (used for SEO / Open Graph). */
-  url: "https://eventsbydunia.com.au",
+  /** Public URL of the live site (used for SEO and link previews). Change when a custom domain is added. */
+  url: "https://eventsbydunia.vercel.app",
 
   contact: {
     /** Where booking enquiries are delivered. */
