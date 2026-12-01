@@ -18,7 +18,7 @@ const SETS = [
 ];
 
 export default function Signature() {
-  const wrap = useRef<HTMLElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,8 +39,10 @@ export default function Signature() {
   }, []);
 
   return (
-    <section ref={wrap} className="noir-wash relative overflow-hidden text-cream" aria-labelledby="sig-title">
-      <div className="flex min-h-[100svh] flex-col justify-center py-24">
+    // GSAP pins (re-parents) the inner div, never the <section> React owns —
+    // pinning the React-owned node crashed client-side navigation away from Home.
+    <section className="noir-wash relative overflow-hidden text-cream" aria-labelledby="sig-title">
+      <div ref={wrap} className="flex min-h-[100svh] flex-col justify-center py-24">
         <div
           ref={track}
           className="no-scrollbar flex w-full snap-x snap-mandatory items-center gap-8 overflow-x-auto px-6 will-change-transform md:gap-12 md:px-12 min-[900px]:w-max min-[900px]:overflow-visible"
