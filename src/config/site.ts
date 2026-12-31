@@ -16,7 +16,7 @@ export const site = {
 
   contact: {
     /** Where booking enquiries are delivered. */
-    email: "Dunia.wannous1995@gmail.com",
+    email: "Eventsbydunia@gmail.com",
     /** Leave empty ("") to hide the phone number everywhere. */
     phone: "" as string,
   },
@@ -37,7 +37,7 @@ export const site = {
   /**
    * Booking form delivery — Web3Forms (free: 250 enquiries/month).
    * 1. Go to https://web3forms.com, enter the inbox that should receive
-   *    enquiries (Dunia's email) and click "Create Access Key".
+   *    enquiries (Eventsbydunia@gmail.com) and click "Create Access Key".
    * 2. The key arrives by email. Paste it into `web3formsKey` below.
    * The key is public by design, so it is safe in this file.
    */

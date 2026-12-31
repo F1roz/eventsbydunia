@@ -19,7 +19,7 @@ npm run build      # creates the static site in /out
 
 Enquiries are emailed by **Web3Forms** (free plan: 250 enquiries a month).
 
-1. Go to https://web3forms.com, enter the inbox that should receive enquiries (Dunia's email) and click **Create Access Key**.
+1. Go to https://web3forms.com, enter the inbox that should receive enquiries (Eventsbydunia@gmail.com) and click **Create Access Key**.
 2. The key arrives in that inbox. Paste it into `forms.web3formsKey` in `src/config/site.ts`, then commit and push. Vercel redeploys automatically.
 3. Send one test enquiry from the live site and check it arrives (look in spam the first time).
 
