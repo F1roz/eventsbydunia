@@ -20,7 +20,7 @@ export default function BookPage() {
             Let&apos;s plan something <em className="text-cocoa">beautiful.</em>
           </h1>
           <p className="mt-6 max-w-xl text-[0.98rem] leading-[1.85] text-cocoa">
-            A few gentle questions about your celebration — it takes about three minutes. Prices start from {site.pricing.startingFrom}. Prefer email? Write to{" "}
+            A few gentle questions about your celebration — it takes about three minutes. Prices start from {site.pricing.startingFrom}, and no payment is needed now: Dunia will call you to confirm, then send an invoice. Prefer email? Write to{" "}
             <a href={`mailto:${site.contact.email}`} className="link-line text-espresso">{site.contact.email}</a>.
           </p>
         </div>

@@ -15,20 +15,19 @@ npm run dev        # http://localhost:3000
 npm run build      # creates the static site in /out
 ```
 
-## 2. Make the booking form deliver emails (one-time, 1 minute)
+## 2. Connect the booking form (one-time, 2 minutes)
 
-Enquiries are sent by **FormSubmit** (free) to the address in `src/config/site.ts` → `contact.email`
-(currently `Dunia.wannous1995@gmail.com`).
+Enquiries are emailed by **Web3Forms** (free plan: 250 enquiries a month).
 
-1. Deploy the site (step 4) and submit **one test enquiry** from the live site.
-2. FormSubmit emails that inbox an **"Activate Form"** message — click the button. (Check spam/promotions too.)
-3. From then on every enquiry arrives as a neat table email, with any inspiration images attached. Replying to the email replies straight to the client.
+1. Go to https://web3forms.com, enter the inbox that should receive enquiries (Dunia's email) and click **Create Access Key**.
+2. The key arrives in that inbox. Paste it into `forms.web3formsKey` in `src/config/site.ts`, then commit and push. Vercel redeploys automatically.
+3. Send one test enquiry from the live site and check it arrives (look in spam the first time).
 
-Optional: after activating, FormSubmit shows a random alias string. Paste it into
-`forms.formsubmitAlias` in `src/config/site.ts` to hide the email address from the page source.
+The key is public by design, so it is safe to keep in the code. Until a key is set, the form shows a friendly message with a one-click "email your details directly" fallback, so no enquiry is lost.
 
-> Until the form is activated, a visitor who submits sees a friendly error with a
-> one-click "email your details directly" fallback, so no enquiry is lost.
+Photo uploads on the form need the Web3Forms Pro plan. On the free plan, `forms.allowImageUploads` stays `false` and clients add inspiration links instead; set it to `true` after upgrading.
+
+No payment is taken on the website: Dunia calls each client to confirm, then sends an invoice payable by bank transfer.
 
 ## 3. Editing content
 

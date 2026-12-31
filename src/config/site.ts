@@ -35,20 +35,22 @@ export const site = {
   },
 
   /**
-   * Booking form delivery.
-   * FormSubmit (free) emails every enquiry to `contact.email`.
-   * IMPORTANT: the very first submission triggers an activation
-   * email from FormSubmit to that inbox — click "Activate Form"
-   * once, and every later enquiry arrives automatically.
-   * After activation FormSubmit also gives you a random alias
-   * (e.g. "a1b2c3d4...") — paste it into `formsubmitAlias` to keep
-   * the email address out of the page source.
+   * Booking form delivery — Web3Forms (free: 250 enquiries/month).
+   * 1. Go to https://web3forms.com, enter the inbox that should receive
+   *    enquiries (Dunia's email) and click "Create Access Key".
+   * 2. The key arrives by email. Paste it into `web3formsKey` below.
+   * The key is public by design, so it is safe in this file.
    */
   forms: {
-    provider: "formsubmit" as const,
-    formsubmitAlias: "" as string,
+    provider: "web3forms" as const,
+    web3formsKey: "" as string,
     subject: "New celebration enquiry — Events by Dunia website",
-    /** Max inspiration images a visitor can attach. */
+    /**
+     * Photo uploads need the Web3Forms Pro plan. On the free plan keep
+     * this false: clients add inspiration links instead.
+     */
+    allowImageUploads: false as boolean,
+    /** Max inspiration images a visitor can attach (Pro plan only). */
     maxImages: 3,
   },
 
@@ -67,7 +69,4 @@ export const nav = [
   { href: "/about", label: "About" },
 ] as const;
 
-export function formEndpoint() {
-  const target = site.forms.formsubmitAlias || site.contact.email;
-  return `https://formsubmit.co/ajax/${target}`;
-}
+export const formEndpoint = () => "https://api.web3forms.com/submit";

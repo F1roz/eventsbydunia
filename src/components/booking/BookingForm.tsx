@@ -44,6 +44,7 @@ const schema = z
     palette: z.string().trim().max(200).optional(),
     guests: z.string().trim().refine((v) => !v || /^\d{1,5}$/.test(v), "Numbers only, please").optional(),
     notes: z.string().trim().max(3000, "Please keep this under 3000 characters").optional(),
+    links: z.string().trim().max(1500, "Please keep this under 1500 characters").optional(),
     website: z.string().max(0).optional(), // honeypot
   })
   .superRefine((d, ctx) => {
@@ -62,7 +63,7 @@ const STEPS: { title: string; label: string; fields: FieldPath<Data>[] }[] = [
 ];
 
 const DRAFT_KEY = "ed-booking-draft";
-const empty: Data = { name: "", email: "", phone: "", celebration: "", celebrationOther: "", date: "", location: "", venue: "", setting: "", services: [], custom: "", budget: "", palette: "", guests: "", notes: "", website: "" };
+const empty: Data = { name: "", email: "", phone: "", celebration: "", celebrationOther: "", date: "", location: "", venue: "", setting: "", services: [], custom: "", budget: "", palette: "", guests: "", notes: "", links: "", website: "" };
 
 /* ───────── Image compression for attachments ───────── */
 async function compress(file: File): Promise<File> {
@@ -207,10 +208,10 @@ export default function BookingForm() {
     setStatus("sending");
     setServerMsg("");
     const fd = new FormData();
-    fd.append("_subject", `${site.forms.subject} — ${d.celebration === "Other" ? d.celebrationOther : d.celebration}, ${d.date}`);
-    fd.append("_template", "table");
-    fd.append("_captcha", "false");
-    fd.append("_replyto", d.email);
+    fd.append("access_key", site.forms.web3formsKey);
+    fd.append("subject", `${site.forms.subject} — ${d.celebration === "Other" ? d.celebrationOther : d.celebration}, ${d.date}`);
+    fd.append("from_name", "Events by Dunia website");
+    fd.append("replyto", d.email);
     fd.append("Full name", d.name);
     fd.append("Email", d.email);
     fd.append("Phone", d.phone);
@@ -225,19 +226,24 @@ export default function BookingForm() {
     fd.append("Colour palette", d.palette || "—");
     fd.append("Number of guests", d.guests || "—");
     fd.append("Additional information", d.notes || "—");
-    fd.append("Inspiration images", files.length ? `${files.length} attached` : "None");
-    files.forEach((f, i) => fd.append(`attachment${i ? i + 1 : ""}`, f, f.name));
+    fd.append("Inspiration links", d.links || "—");
+    if (site.forms.allowImageUploads) {
+      fd.append("Inspiration images", files.length ? `${files.length} attached` : "None");
+      files.forEach((f) => fd.append("attachment", f, f.name));
+    }
 
     try {
+      if (!site.forms.web3formsKey) throw new Error("The booking form isn't connected yet.");
       const res = await fetch(formEndpoint(), { method: "POST", body: fd, headers: { Accept: "application/json" } });
       const json = await res.json().catch(() => ({}));
-      const ok = res.ok && (json.success === true || json.success === "true");
+      const ok = res.ok && json.success === true;
       if (!ok) throw new Error(json.message || `Request failed (${res.status})`);
       setStatus("sent");
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
       scrollTop();
     } catch (e) {
-      setServerMsg(e instanceof Error ? e.message : "Something went wrong");
+      const msg = e instanceof Error ? e.message : "";
+      setServerMsg(/failed to fetch|load failed|network/i.test(msg) ? "We couldn't reach our booking service — please check your connection." : msg || "Something went wrong.");
       setStatus("error");
     }
   };
@@ -248,7 +254,7 @@ export default function BookingForm() {
       `Name: ${d.name}`, `Email: ${d.email}`, `Phone: ${d.phone}`,
       `Celebration: ${d.celebration}${d.celebrationOther ? " — " + d.celebrationOther : ""}`, `Date: ${d.date}`,
       `Location: ${d.location}`, `Venue: ${d.venue} (${d.setting})`, `Styling: ${d.services?.join(", ")}`,
-      d.custom ? `Custom: ${d.custom}` : "", `Budget: ${d.budget}`, `Palette: ${d.palette}`, `Guests: ${d.guests}`, `Notes: ${d.notes}`,
+      d.custom ? `Custom: ${d.custom}` : "", `Budget: ${d.budget}`, `Palette: ${d.palette}`, `Guests: ${d.guests}`, `Notes: ${d.notes}`, d.links ? `Inspiration: ${d.links}` : "",
     ].filter(Boolean).join("\n");
     return `mailto:${site.contact.email}?subject=${encodeURIComponent("Celebration enquiry")}&body=${encodeURIComponent(body)}`;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -265,7 +271,7 @@ export default function BookingForm() {
           <p className="eyebrow mt-10 text-champagne">Enquiry received</p>
           <h2 className="display mt-6 text-[clamp(2.6rem,6vw,5rem)]">Thank you{v.name ? `, ${v.name.split(" ")[0]}` : ""}. <br /><em className="text-champagne">Let the planning begin.</em></h2>
           <p className="mx-auto mt-8 max-w-md text-[0.98rem] leading-[1.8] text-cream/70">
-            Your celebration details are on their way to the studio. We&apos;ll be in touch at <span className="text-cream">{v.email}</span> to start designing something beautiful.
+            Your celebration details are on their way to Dunia. She&apos;ll call you to talk everything through, then send an invoice to <span className="text-cream">{v.email}</span> to pay by bank transfer. No payment is needed now.
           </p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <Link href="/portfolio" className="btn btn-champagne">Browse the portfolio</Link>
@@ -463,6 +469,7 @@ export default function BookingForm() {
                 <Field id="notes" label="Additional information" error={errors.notes?.message}>
                   <textarea id="notes" rows={4} className="field resize-none !text-xl" placeholder="Theme, timing, names for signage, anything we should know…" {...register("notes")} />
                 </Field>
+                {site.forms.allowImageUploads ? (
                 <div>
                   <p className="eyebrow mb-4 !text-[0.62rem] text-cocoa">Inspiration images <span className="normal-case tracking-normal text-taupe">(optional · up to {site.forms.maxImages})</span></p>
                   <label
@@ -487,17 +494,25 @@ export default function BookingForm() {
                     </ul>
                   )}
                 </div>
+                ) : (
+                  <Field id="links" label="Inspiration links" hint="Pinterest boards, Instagram posts or any links you love. You can also share photos with Dunia when she calls." error={errors.links?.message}>
+                    <textarea id="links" rows={2} className="field resize-none !text-xl" placeholder="Paste links here (optional)" {...register("links")} />
+                  </Field>
+                )}
               </div>
             )}
 
             {step === 5 && (
               <div className="space-y-4">
+                <p className="rounded-[18px] border border-gold/30 bg-champagne/10 p-5 text-sm leading-relaxed text-cocoa">
+                  <span className="font-semibold text-espresso">No payment is needed now.</span> Dunia will call you to talk through your celebration and confirm the details. Once everything is agreed, she&apos;ll send you an invoice to pay by bank transfer.
+                </p>
                 {[
                   { s: 0, rows: [["Name", v.name], ["Email", v.email], ["Phone", v.phone]] },
                   { s: 1, rows: [["Celebration", v.celebration === "Other" ? `Other — ${v.celebrationOther}` : v.celebration]] },
                   { s: 2, rows: [["Date", v.date ? new Date(v.date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }) : ""], ["Location", v.location], ["Venue", v.venue], ["Setting", v.setting]] },
                   { s: 3, rows: [["Styling", v.services?.join(", ")], ...(v.custom ? [["Custom", v.custom]] : [])] },
-                  { s: 4, rows: [["Budget", v.budget], ["Palette", v.palette || "—"], ["Guests", v.guests || "—"], ["Notes", v.notes || "—"], ["Images", files.length ? `${files.length} attached` : "None"]] },
+                  { s: 4, rows: [["Budget", v.budget], ["Palette", v.palette || "—"], ["Guests", v.guests || "—"], ["Notes", v.notes || "—"], site.forms.allowImageUploads ? ["Images", files.length ? `${files.length} attached` : "None"] : ["Inspiration", v.links || "—"]] },
                 ].map((g) => (
                   <div key={g.s} className="rounded-[18px] border border-espresso/10 bg-cream/60 p-5 md:p-6">
                     <div className="mb-3 flex items-center justify-between">
