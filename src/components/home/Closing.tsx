@@ -113,6 +113,7 @@ export function BookingCTA({ title, sub }: { title?: React.ReactNode; sub?: stri
         <p className="mx-auto mt-8 max-w-lg text-[0.98rem] leading-[1.8] text-cream/70">
           {sub ?? "Share a few details about your celebration and we'll be in touch to start designing something beautiful."}
         </p>
+        <p className="eyebrow mt-6 text-champagne">Prices start from {site.pricing.startingFrom}</p>
         <div className="mt-12 flex flex-wrap justify-center gap-4">
           <Button href="/book" variant="champagne" cursor="Begin">Start planning your celebration</Button>
           <Button href={`mailto:${site.contact.email}`} variant="ghost" dark cursor="Email">Email the studio</Button>

@@ -23,7 +23,7 @@ const VENUES = [
 ] as const;
 const SETTINGS = [{ v: "Indoor", icon: Moon }, { v: "Outdoor", icon: Sun }, { v: "Not sure yet", icon: HelpCircle }] as const;
 const SERVICES = ["Backdrops", "Balloon installations", "Real-touch florals", "Draping", "Complete styling", "Custom requirements"] as const;
-const BUDGETS = ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"] as const;
+const BUDGETS = ["$600 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"] as const;
 
 /* ───────── Schema ───────── */
 const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
@@ -437,7 +437,7 @@ export default function BookingForm() {
             {step === 4 && (
               <div className="grid gap-10">
                 <div className="grid gap-9 md:grid-cols-2">
-                  <Field id="budget" label="Estimated budget" required error={errors.budget?.message}>
+                  <Field id="budget" label="Estimated budget" required hint={`Prices start from ${site.pricing.startingFrom}.`} error={errors.budget?.message}>
                     <select id="budget" className="field" aria-invalid={!!errors.budget} {...register("budget")}>
                       <option value="">Select a range</option>
                       {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}

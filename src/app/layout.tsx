@@ -52,6 +52,7 @@ const jsonLd = {
   name: site.name,
   description: site.tagline,
   areaServed: "Sydney, Australia",
+  priceRange: `From ${site.pricing.startingFrom} AUD`,
   address: { "@type": "PostalAddress", addressLocality: "Sydney", addressRegion: "NSW", addressCountry: "AU" },
   email: site.contact.email,
   sameAs: [site.social.instagramUrl],

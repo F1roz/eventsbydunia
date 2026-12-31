@@ -6,6 +6,7 @@ import { ArrowUpRight, RotateCw } from "lucide-react";
 import { services } from "@/data/services";
 import { byId, img } from "@/data/portfolio";
 import { Eyebrow, Lines, Photo, Reveal } from "@/components/ui";
+import { site } from "@/config/site";
 
 function FlipCard({ i }: { i: number }) {
   const s = services[i];
@@ -75,6 +76,10 @@ export default function FeaturedServices() {
           </div>
           <Reveal className="max-w-sm text-[0.95rem] leading-[1.8] text-cocoa">
             Backdrops, balloons, florals and draping — each beautiful on its own, unforgettable together. Hover or tap a card to discover more.
+            <span className="mt-5 flex items-baseline gap-3">
+              <span className="eyebrow text-gold">Prices start from</span>
+              <span className="display text-3xl text-espresso">{site.pricing.startingFrom}</span>
+            </span>
           </Reveal>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

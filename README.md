@@ -34,7 +34,7 @@ Optional: after activating, FormSubmit shows a random alias string. Paste it int
 
 | What | Where |
 | --- | --- |
-| Email, phone, Instagram, form settings, testimonials | `src/config/site.ts` |
+| Email, phone, Instagram, starting price, form settings, testimonials | `src/config/site.ts` |
 | Portfolio photos (titles, categories, alt text) | `src/data/portfolio.ts` + `/public/images/work/` |
 | Services copy and the photos each one uses | `src/data/services.ts` |
 | Founder name, story, portrait, quote (About page) | `src/content/about.ts` |

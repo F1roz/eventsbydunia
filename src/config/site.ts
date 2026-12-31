@@ -21,6 +21,14 @@ export const site = {
     phone: "" as string,
   },
 
+  /**
+   * Starting price shown across the site (Home, Services, Book).
+   * Prices are in Australian dollars. Change the amount here only.
+   */
+  pricing: {
+    startingFrom: "$600",
+  },
+
   social: {
     instagramHandle: "eventsbydunia",
     instagramUrl: "https://www.instagram.com/eventsbydunia/",
